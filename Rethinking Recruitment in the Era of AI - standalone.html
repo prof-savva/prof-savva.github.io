@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Recruitment in the Era of AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001e62;--red:#ec3013;--bg:#f3f2f2;--surface:#eae9e9;--text:#201e1d;--muted:#7d7979;--line:#d7d3d3;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em;line-height:1.12;color:var(--navy);margin:0 0 12px}
+h1{font-size:42px}h2{font-size:32px}h3{font-size:19px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 24px;flex-wrap:wrap}
+header .brand{font-weight:600;color:var(--navy);font-size:13px;margin-right:auto}
+nav{display:flex;gap:6px}
+nav button{font:inherit;font-size:11px;font-weight:600;min-width:34px;padding:5px 8px;border:1px solid var(--line);background:var(--white);color:var(--muted);cursor:pointer}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.timer{display:flex;align-items:center;gap:8px;border-left:1px solid var(--line);padding-left:16px}
+.timer .t{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy);min-width:62px}
+.timer .t.low{color:var(--red)}
+.btn{font:inherit;font-size:12px;font-weight:600;padding:7px 12px;border:1px solid var(--line);background:var(--white);color:var(--text);cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-size:14px;padding:12px 22px}
+.btn.link{border:none;background:none;color:var(--red);padding:7px 4px}
+.btn.danger{border-color:var(--red);color:var(--red)}
+main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.qbox{background:var(--navy);color:#fff;padding:28px 32px;margin:24px 0}
+.qbox .eyebrow{color:#fff;opacity:.8}
+.qbox h2{color:#fff;margin:0}
+label.f{display:block;font-size:12px;color:var(--muted);margin:18px 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);background:var(--white);color:var(--text)}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule{width:64px;height:4px;background:var(--red);margin:32px 0 16px}
+.hint{color:var(--muted);font-size:13px}
+.anchor{background:var(--surface);padding:12px 16px;border-left:4px solid var(--navy)}
+.anchor small{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.anchor b{color:var(--navy)}
+.step{display:flex;align-items:center;gap:8px;margin:8px 0;padding-left:16px}
+.step .n{width:24px;font-weight:800;color:var(--navy);text-align:right}
+.step input{flex:1}
+.ic{font:inherit;width:32px;height:38px;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--muted)}
+.ic.pain{width:auto;padding:0 10px;font-size:11px;font-weight:600}
+.ic.pain.on{background:var(--red);color:#fff;border-color:var(--red)}
+.card{background:var(--white);border:1px solid var(--line);padding:20px 24px;margin:16px 0}
+.card.flag{border-left:4px solid var(--red)}
+.card.dim{opacity:.75}
+.card h3 .num{color:var(--red);margin-right:8px}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:2px 6px;margin-left:8px;vertical-align:middle}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.scale button{font:inherit;font-size:12px;padding:9px 6px;border:1px solid var(--line);background:var(--white);cursor:pointer;line-height:1.3}
+.scale button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sub{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:16px 0 6px}
+.note{background:var(--surface);padding:16px 20px;margin:20px 0;font-size:14px}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.prompt{background:var(--white);border:1px solid var(--line);padding:14px 16px;margin:10px 0;font-size:14px;white-space:pre-wrap}
+.count{font-size:11px;color:var(--muted);text-align:right}
+.count.over{color:var(--red)}
+.nextbar{display:flex;justify-content:space-between;margin-top:36px}
+.sum-sec{margin:24px 0}
+.sum-sec h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.sum-step{border-left:3px solid var(--line);padding:6px 0 6px 14px;margin:10px 0}
+.sum-step.flag{border-left-color:var(--red)}
+.sum-step .who{display:inline-block;font-size:11px;font-weight:600;background:var(--navy);color:#fff;padding:2px 7px;margin-top:4px}
+.sum-step .lbl{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.confirm{display:none;gap:8px;align-items:center;font-size:12px}
+.confirm.show{display:flex}
+#present{display:none;position:fixed;inset:0;background:var(--navy);color:#fff;z-index:50;padding:56px 72px;overflow:auto}
+#present.show{display:block}
+#present h2{color:#fff;font-size:40px}
+#present .ps{margin:28px 0}
+#present .ps h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ff9783;margin:0 0 8px}
+#present .ps p{font-size:26px;line-height:1.35;margin:0}
+#present .close{position:absolute;top:20px;right:24px}
+@media(max-width:640px){.row2,.scale{grid-template-columns:1fr 1fr}h1{font-size:32px}}
+@media(max-width:640px){header .brand span:nth-child(2),header .brand{font-size:11px}}
+@media print{header,.actions,.nextbar,details{display:none!important}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span style="font-weight:800;letter-spacing:.04em">LONDON BUSINESS SCHOOL</span><span style="color:var(--line);margin:0 10px">|</span>Rethinking Recruitment in the Era of AI</div>
+  <nav id="nav"></nav>
+  <div class="timer">
+    <span class="t" id="clock">40:00</span>
+    <button class="btn" id="pauseBtn">Start</button>
+    <button class="btn link" id="restartBtn">Restart timer</button>
+  </div>
+  <button class="btn" id="resetBtn">Reset exercise</button>
+  <span class="confirm" id="resetConfirm">Erase all answers? <button class="btn danger" id="resetYes">Yes, erase</button><button class="btn" id="resetNo">Cancel</button></span>
+</header>
+<main id="main"></main>
+<footer style="text-align:center;font-size:12px;color:var(--muted);padding:0 24px 32px">© London Business School</footer>
+<div id="present"></div>
+
+<script>
+const KEY='recruit-ai-generic-v1';
+const SCALE=['Person','Person, with AI input','AI, with a person checking','AI'];
+const STEPS=[{id:'intro',label:'Intro'},{id:'s1',label:'1'},{id:'s2',label:'2'},{id:'s3',label:'3'},{id:'sum',label:'SUM'}];
+const LIMIT=40;
+const blank=()=>({view:'intro',team:'',org:'',sector:'',steps:[{t:'',pain:false},{t:'',pain:false},{t:'',pain:false}],disagree:'',
+  ai:{},candidates:'',accountability:'',rec:'',keep:'',gone:'',pilot:'',owner:'',timer:{left:2400,running:false,at:0}});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+if(!S.timer)S.timer=blank().timer;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filled=()=>S.steps.map((s,i)=>({...s,i})).filter(s=>s.t.trim());
+const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
+const aiOf=i=>S.ai[i]||(S.ai[i]={change:'',context:'',who:''});
+
+const PROMPT1=`We are mapping the end-to-end recruitment process for an experienced hire in [organisation / sector], from the point a hiring need arises to the point the new employee is productively in role. Help us think through the major steps that normally need to happen. Ask questions that might reveal steps we have missed, unnecessary distinctions, or assumptions we are making. Do not redesign or optimise the process yet. Help us map it first.`;
+const PROMPT2=`For the recruitment step "[step]" in [organisation / sector], we are considering how AI might change it. Help us work out what context an AI would need to do this step well: what it would need to know, where that information sits today, who holds it, and what exists only in people's heads. Then challenge us: if the AI could not get that context, what would go wrong?`;
+
+function nav(){
+  document.getElementById('nav').innerHTML=STEPS.slice(1).map(s=>`<button data-v="${s.id}" class="${S.view===s.id?'active':''}">${s.label}</button>`).join('');
+  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+}
+function go(v){S.view=v;save();render();window.scrollTo(0,0)}
+function bind(el,obj,key,cb){el.value=obj[key]||'';el.addEventListener('input',()=>{obj[key]=el.value;save();cb&&cb()})}
+function nextbar(prev,next,nextLabel){
+  return `<div class="nextbar">${prev?`<button class="btn" data-go="${prev}">← Back</button>`:'<span></span>'}${next?`<button class="btn primary" data-go="${next}">${nextLabel||'Next →'}</button>`:''}</div>`;
+}
+function wireGo(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function promptBox(title,text){
+  return `<details><summary>+ ${title}</summary><p class="hint">Paste this into the AI assistant you use, and fill in the brackets.</p><div class="prompt">${esc(text)}</div><button class="btn" data-copy="${esc(text)}">Copy prompt</button></details>`;
+}
+function wireCopy(){document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';setTimeout(()=>b.textContent='Copy prompt',1500)})}
+
+function intro(){
+  return `<div class="eyebrow">London Business School · Breakout exercise</div>
+  <h1>Rethinking Recruitment in the Era of AI</h1>
+  <div class="qbox"><div class="eyebrow">The question</div><h2>How could AI improve recruitment in your organisation?</h2></div>
+  <p>Consider the end-to-end recruitment process for experienced hires in an organisation you know well, from a need being identified to the new hire being productive in role.</p>
+  <p class="hint">If your table spans several organisations, agree on one to work from.</p>
+  <div class="row2">
+    <div><label class="f">Team name</label><input type="text" id="team" placeholder="Table 3"></div>
+    <div><label class="f">Sector</label><select id="sector"><option value="">Choose…</option>${['Professional services','Financial services','Healthcare','Technology','Energy and industry','Public sector','Other'].map(o=>`<option>${o}</option>`).join('')}</select></div>
+  </div>
+  <label class="f">Organisation we are mapping</label><input type="text" id="org" placeholder="e.g. a mid-sized bank, our hospital group">
+  <div class="rule"></div>
+  <button class="btn primary" data-go="s1">Begin</button>
+  <p class="hint">Three steps. About 40 minutes.</p>`;
+}
+function wireIntro(){bind(team,S,'team');bind(org,S,'org');bind(sector,S,'sector')}
+
+function s1(){
+  return `<div class="eyebrow">Step 1 · 10 minutes</div>
+  <h2>Map the recruitment process as it works today</h2>
+  <p>A position becomes available. Some weeks or months later, someone is productively filling it. What has to happen in between? List the major steps in order, from your own experience of hiring in your organisation, not an ideal version. Name each step in a few words.</p>
+  <p>Then mark the two or three steps that hurt most today: the slowest, costliest or most error-prone. Step 2 starts with those.</p>
+  <div class="anchor" style="margin-top:20px"><small>START</small><b>A position becomes available</b></div>
+  <div id="steps"></div>
+  <div class="anchor"><small>END</small><b>Someone is productively filling the position</b></div>
+  <p><button class="btn" id="addStep">Add a step</button> <span class="hint" id="painCount"></span></p>
+  <label class="f">Where did your group disagree? (optional)</label><textarea id="disagree"></textarea>
+  ${promptBox('Using an AI assistant as a thinking partner',PROMPT1)}
+  ${nextbar('intro','s2')}`;
+}
+function drawSteps(){
+  const box=document.getElementById('steps');
+  box.innerHTML=S.steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span>
+    <input type="text" data-i="${i}" value="${esc(s.t)}" placeholder="${i===0?'e.g. Hiring manager gets role approved':i===1?'e.g. Job description written':i===2?'e.g. Candidates sourced':''}">
+    <button class="ic pain ${s.pain?'on':''}" data-p="${i}" title="Mark as a pain point">${s.pain?'Pain point':'Mark pain'}</button>
+    <button class="ic" data-u="${i}" title="Move up">↑</button><button class="ic" data-d="${i}" title="Move down">↓</button><button class="ic" data-x="${i}" title="Remove">×</button></div>`).join('');
+  box.querySelectorAll('input').forEach(el=>el.oninput=()=>{S.steps[el.dataset.i].t=el.value;save()});
+  const mv=(i,j)=>{if(j<0||j>=S.steps.length)return;[S.steps[i],S.steps[j]]=[S.steps[j],S.steps[i]];const a=S.ai[i];S.ai[i]=S.ai[j];S.ai[j]=a;save();drawSteps()};
+  box.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>mv(+b.dataset.u,+b.dataset.u-1));
+  box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>mv(+b.dataset.d,+b.dataset.d+1));
+  box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x;S.steps.splice(i,1);const n={};Object.keys(S.ai).forEach(k=>{k=+k;if(k<i)n[k]=S.ai[k];if(k>i)n[k-1]=S.ai[k]});S.ai=n;save();drawSteps()});
+  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const s=S.steps[+b.dataset.p];s.pain=!s.pain;save();drawSteps()});
+  const c=S.steps.filter(s=>s.pain).length;
+  document.getElementById('painCount').textContent=c?`${c} pain point${c>1?'s':''} marked${c>3?' (aim for two or three)':''}`:'';
+}
+function wireS1(){drawSteps();addStep.onclick=()=>{S.steps.push({t:'',pain:false});save();drawSteps();const ins=document.querySelectorAll('#steps input');ins[ins.length-1].focus()};bind(disagree,S,'disagree')}
+
+function s2(){
+  const st=filled();
+  if(!st.length)return `<div class="eyebrow">Step 2 · 18 minutes</div><h2>How might AI change this process?</h2>
+    <div class="note">Your process map is empty. Go back to Step 1 and list the steps between a position becoming available and someone filling it productively.</div>${nextbar('s1',null)}`;
+  const order=[...st.filter(s=>s.pain),...st.filter(s=>!s.pain)];
+  const anyPain=st.some(s=>s.pain);
+  return `<div class="eyebrow">Step 2 · 18 minutes</div>
+  <h2>How might AI change this process?</h2>
+  <p>${anyPain?'Start with the steps you marked as pain points. Cover the others if time allows.':'Pick the three or four steps where AI could make the biggest difference and start there. You will not have time for every step.'}</p>
+  <p>For each step, say how AI might change it, what context the AI would need, and who makes the call.</p>
+  ${order.map(s=>{const a=aiOf(s.i);return `<div class="card ${s.pain?'flag':(anyPain?'dim':'')}">
+    <h3><span class="num">${s.i+1}</span>${esc(s.t)}${s.pain?'<span class="tag">Pain point</span>':''}</h3>
+    <div class="sub">How might AI change this step, if at all?</div>
+    <textarea data-k="change" data-i="${s.i}">${esc(a.change)}</textarea>
+    <div class="sub">What context would the AI need to do this well?</div>
+    <p class="hint" style="margin:0 0 6px">What does it need to know, from where, and who holds it? Note anything that is only in people's heads.</p>
+    <textarea data-k="context" data-i="${s.i}">${esc(a.context)}</textarea>
+    <div class="sub">Who makes the call here?</div>
+    <div class="scale">${SCALE.map(o=>`<button data-w="${s.i}" class="${a.who===o?'on':''}">${o}</button>`).join('')}</div>
+    <p class="hint" style="margin:8px 0 0">If the AI cannot get this context, does your answer change?</p>
+  </div>`}).join('')}
+  <div class="rule"></div>
+  <h3>Before you move on</h3>
+  <div class="sub">Candidates increasingly have access to AI too. Does that change your thinking?</div>
+  <textarea id="candidates"></textarea>
+  <div class="sub">Human accountability</div>
+  <div class="note">A hiring decision changes someone's livelihood. Whoever makes it must be able to explain it, defend it as fair, and own it if it goes wrong. Several jurisdictions now write this into law: the EU AI Act classifies AI used in recruitment as high-risk, New York City requires bias audits of automated hiring tools, and Saudi Arabia's data protection law and national AI ethics principles set expectations on fairness, transparency and human oversight.<br><br><b>Where in your redesigned process does a named person remain accountable, and could you explain any decision to a rejected candidate?</b></div>
+  <textarea id="accountability"></textarea>
+  ${promptBox('Using an AI assistant to work out the context',PROMPT2)}
+  ${nextbar('s1','s3')}`;
+}
+function wireS2(){
+  document.querySelectorAll('textarea[data-k]').forEach(el=>el.oninput=()=>{aiOf(el.dataset.i)[el.dataset.k]=el.value;save()});
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const a=aiOf(b.dataset.w);a.who=a.who===b.textContent?'':b.textContent;save();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===a.who))});
+  if(window.candidates){bind(candidates,S,'candidates');bind(accountability,S,'accountability')}
+}
+
+const S3=[['rec','Our recommendation'],['keep','The one thing we would not automate, and why'],['gone',"What part of today's recruitment process might disappear entirely?"],['pilot','What we would pilot first'],['owner','The person accountable for the final hiring decision, and how they would know the system is working']];
+function s3(){
+  return `<div class="eyebrow">Step 3 · 8 minutes · then three minutes to your organisation's leadership team</div>
+  <h2>What would you recommend?</h2>
+  <p class="hint">Keep each answer short enough to say in about thirty seconds (around ${LIMIT} words).</p>
+  ${S3.map(([k,l])=>`<label class="f" style="color:var(--navy);font-weight:600;font-size:14px">${l}</label><textarea id="f_${k}"></textarea><div class="count" id="c_${k}"></div>`).join('')}
+  ${nextbar('s2','sum','See summary →')}`;
+}
+function wireS3(){S3.forEach(([k])=>{const el=document.getElementById('f_'+k),c=document.getElementById('c_'+k);const up=()=>{const w=words(S[k]);c.textContent=`${w} / ${LIMIT} words`;c.classList.toggle('over',w>LIMIT)};bind(el,S,k,up);up()})}
+
+const val=v=>v&&v.trim()?esc(v).replace(/\n/g,'<br>'):'<span class="empty">—</span>';
+function sum(){
+  const st=filled();
+  return `<div class="eyebrow">London Business School · Summary${S.team?' · '+esc(S.team):''}</div>
+  <h2>Rethinking Recruitment in the Era of AI</h2>
+  <p class="hint">${[S.org,S.sector].filter(Boolean).map(esc).join(' · ')||'Organisation not specified'}</p>
+  <div class="sum-sec"><h4>The process and how AI might change it</h4>
+  ${st.length?st.map(s=>{const a=aiOf(s.i);return `<div class="sum-step ${s.pain?'flag':''}"><b>${s.i+1}. ${esc(s.t)}</b>${s.pain?'<span class="tag">Pain point</span>':''}
+    <div><span class="lbl">Change: </span>${val(a.change)}</div><div><span class="lbl">Context needed: </span>${val(a.context)}</div>
+    ${a.who?`<span class="who">${esc(a.who)}</span>`:''}</div>`}).join(''):'<p class="empty">No steps mapped.</p>'}
+  </div>
+  ${S.disagree?`<div class="sum-sec"><h4>Where we disagreed</h4><p>${val(S.disagree)}</p></div>`:''}
+  <div class="sum-sec"><h4>Candidates increasingly have access to AI too</h4><p>${val(S.candidates)}</p></div>
+  <div class="sum-sec"><h4>Human accountability</h4><p>${val(S.accountability)}</p></div>
+  ${S3.map(([k,l])=>`<div class="sum-sec"><h4>${l}</h4><p>${val(S[k])}</p></div>`).join('')}
+  <div class="actions"><button class="btn primary" id="pres">Presentation mode</button><button class="btn" id="copy">Copy summary as text</button><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
+  <details><summary>Facilitator notes</summary>
+  <p><b>Timings.</b> Step 1: 10 minutes. Step 2: 18 minutes. Step 3: 8 minutes, then three minutes per table to the room.</p>
+  <p><b>Learning points.</b> Map the real process before redesigning it. Decision rights between people and AI are a design choice, made step by step. The quality of AI output is limited by the context it receives, and much of the critical context in recruitment is unwritten. Accountability for a hiring decision stays with a named person, whatever the tool.</p>
+  <p><b>Debrief questions.</b> Which steps did tables hand furthest towards AI, and why did tables differ? Across tables, what context came up most often as missing or only in people's heads? Where did tables place the accountable person, and could they explain a rejection? What would disappear entirely, and who loses work as a result?</p>
+  <p class="hint">Check the current status of the regulations named in Step 2 before each session. Answers are saved in this browser only. "Reset exercise" erases them.</p>
+  </details>
+  ${nextbar('s3',null)}`;
+}
+function asText(){
+  const st=filled();const L=[];
+  L.push('RETHINKING RECRUITMENT IN THE ERA OF AI'+(S.team?' — '+S.team:''));
+  if(S.org||S.sector)L.push([S.org,S.sector].filter(Boolean).join(' · '));
+  L.push('','PROCESS');
+  st.forEach(s=>{const a=aiOf(s.i);L.push(`${s.i+1}. ${s.t}${s.pain?' [pain point]':''}`);if(a.change)L.push('   Change: '+a.change);if(a.context)L.push('   Context needed: '+a.context);if(a.who)L.push('   Who makes the call: '+a.who)});
+  if(S.disagree)L.push('','WHERE WE DISAGREED',S.disagree);
+  L.push('','CANDIDATES USING AI',S.candidates||'—','','HUMAN ACCOUNTABILITY',S.accountability||'—');
+  S3.forEach(([k,l])=>L.push('',l.toUpperCase(),S[k]||'—'));
+  return L.join('\n');
+}
+function wireSum(){
+  copy.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(asText());copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy summary as text',1500)};
+  pres.onclick=()=>{const p=document.getElementById('present');
+    p.innerHTML=`<button class="btn close" id="pclose">Close</button><div class="eyebrow" style="color:#ff9783">London Business School · ${esc(S.team||'Our table')}</div><h2>What we would recommend</h2>`+
+      S3.map(([k,l])=>`<div class="ps"><h4>${l}</h4><p>${val(S[k])}</p></div>`).join('');
+    p.classList.add('show');pclose.onclick=()=>p.classList.remove('show')};
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('present').classList.remove('show')});
+
+function render(){
+  nav();
+  const m=document.getElementById('main');
+  const V={intro:[intro,wireIntro],s1:[s1,wireS1],s2:[s2,wireS2],s3:[s3,wireS3],sum:[sum,wireSum]}[S.view]||[intro,wireIntro];
+  m.innerHTML=V[0]();V[1]();wireGo();wireCopy();
+}
+
+/* Timer */
+const clock=document.getElementById('clock'),pauseBtn=document.getElementById('pauseBtn');
+function left(){const t=S.timer;return t.running?Math.max(0,t.left-(Date.now()-t.at)/1000):t.left}
+function tick(){const l=Math.ceil(left());clock.textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');clock.classList.toggle('low',l<=300);
+  pauseBtn.textContent=S.timer.running?'Pause':(S.timer.left<2400?'Resume':'Start');
+  if(S.timer.running&&l<=0){S.timer={left:0,running:false,at:0};save()}}
+pauseBtn.onclick=()=>{const t=S.timer;if(t.running){t.left=left();t.running=false}else{t.at=Date.now();t.running=true}save();tick()};
+restartBtn.onclick=()=>{S.timer={left:2400,running:false,at:0};save();tick()};
+setInterval(tick,500);
+
+/* Reset with inline confirmation */
+resetBtn.onclick=()=>{resetConfirm.classList.add('show');resetBtn.style.display='none'};
+resetNo.onclick=()=>{resetConfirm.classList.remove('show');resetBtn.style.display=''};
+resetYes.onclick=()=>{S=blank();save();resetNo.onclick();render();tick()};
+
+render();tick();
+</script>
+</body>
+</html>
